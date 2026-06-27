@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.personal.full_name }} - Resume</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="resume-container">
+        <div class="resume-actions">
+           <button onclick="printResume()" class="print-btn">🖨️ Print / Save as PDF</button>
+            <a href="{{ url_for('index') }}" class="back-btn">← Back to Form</a>
+        </div>
+
+        <div class="resume" id="resume-content">
+            <!-- Header with Name and Contact -->
+            <header class="resume-header">
+                <h1>{{ resume.personal.full_name }}</h1>
+                <div class="contact-info">
+                    {% if resume.personal.phone %}
+                        <span class="contact-item">{{ resume.personal.phone }}</span>
+                    {% endif %}
+                    {% if resume.personal.email %}
+                        <span class="contact-item">{{ resume.personal.email }}</span>
+                    {% endif %}
+                    {% if resume.personal.address %}
+                        <span class="contact-item">{{ resume.personal.address }}</span>
+                    {% endif %}
+                </div>
+                <div class="social-links">
+                    {% if resume.personal.linkedin %}
+                        <a href="{{ resume.personal.linkedin }}" target="_blank">LinkedIn</a>
+                    {% endif %}
+                    {% if resume.personal.portfolio %}
+                        {% if resume.personal.linkedin %}<span class="separator">|</span>{% endif %}
+                        <a href="{{ resume.personal.portfolio }}" target="_blank">GitHub</a>
+                    {% endif %}
+                </div>
+            </header>
+
+            <!-- Professional Summary -->
+            {% if resume.personal.profile_summary %}
+                <section class="resume-section">
+                    <h2>Professional Summary</h2>
+                    <p>{{ resume.personal.profile_summary }}</p>
+                </section>
+            {% endif %}
+
+            <!-- Technical Skills -->
+            {% if resume.technical_skills %}
+                <section class="resume-section">
+                    <h2>Technical Skills</h2>
+                    <div class="skills-content">
+                        <span class="skill-label">Technical Skills:</span>
+                        <span class="skill-text">{{ resume.technical_skills|join(', ') }}</span>
+                    </div>
+                </section>
+            {% endif %}
+
+            <!-- Non-Technical Skills -->
+            {% if resume.non_technical_skills %}
+                <section class="resume-section">
+                    <h2>Non-Technical Skills</h2>
+                    <div class="skills-content">
+                        <span class="skill-label">Non-technical Skills:</span>
+                        <span class="skill-text">{{ resume.non_technical_skills|join(', ') }}</span>
+                    </div>
+                </section>
+            {% endif %}
+
+            <!-- Work Experience -->
+            {% if resume.experience %}
+                <section class="resume-section">
+                    <h2>Experience</h2>
+                    {% for exp in resume.experience %}
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <h3>{{ exp.position }}</h3>
+                                <span class="company">{{ exp.company }}</span>
+                                {% if exp.location %}
+                                    <span class="location">{{ exp.location }}</span>
+                                {% endif %}
+                            </div>
+                            {% if exp.description %}
+                                <p>{{ exp.description }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            <!-- Projects -->
+            {% if resume.projects %}
+                <section class="resume-section">
+                    <h2>Projects</h2>
+                    {% for project in resume.projects %}
+                        <div class="project-item">
+                            <div class="item-header">
+                                <h3>{{ project.name }}</h3>
+                                {% if project.technologies %}
+                                    <span class="tech-stack">{{ project.technologies }}</span>
+                                {% endif %}
+                            </div>
+                            {% if project.description %}
+                                <p>{{ project.description }}</p>
+                            {% endif %}
+                            {% if project.link %}
+                                <a href="{{ project.link }}" target="_blank" class="project-link">Live Demo</a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            <!-- Education -->
+            {% if resume.education %}
+                <section class="resume-section">
+                    <h2>Education</h2>
+                    {% for edu in resume.education %}
+                        <div class="education-item">
+                            <div class="item-header">
+                                <h3>{{ edu.degree }}</h3>
+                                <span class="institution">{{ edu.institution }}</span>
+                                {% if edu.grade %}
+                                    <span class="grade">{{ edu.grade }}</span>
+                                {% endif %}
+                                {% if edu.field %}
+                                    <span class="field">{{ edu.field }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            <!-- Certifications -->
+            {% if resume.certifications %}
+                <section class="resume-section">
+                    <h2>Certifications</h2>
+                    <div class="certifications-list">
+                        {% for cert in resume.certifications %}
+                            <div class="certification-item">
+                                <span class="cert-bullet">-</span>
+                                <span class="cert-name">{{ cert.name }}</span>
+                                {% if cert.organization %}
+                                    <span class="cert-org">{{ cert.organization }}</span>
+                                {% endif %}
+                                {% if cert.url %}
+                                    <a href="{{ cert.url }}" target="_blank" class="cert-link">Verify</a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </section>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
+<script>
+    function printResume() {
+        window.print();
+    }
+</script>

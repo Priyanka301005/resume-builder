@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Motivational Banner -->
+<div class="motivation-banner">
+    <span class="quote-icon">💪</span>
+    <div class="quote-text">
+        "Your career is a journey, not a destination. Every step forward counts."
+    </div>
+    <div class="quote-author">— Build Your Future Today</div>
+</div>
+    <div class="container">
+        <header>
+            <h1>📄 Resume Builder</h1>
+            <p>Fill in the details below to create your professional resume</p>
+        </header>
+
+        <form action="/generate_resume" method="POST" id="resumeForm">
+            <!-- Personal Information -->
+            <section class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address" name="address">
+                    </div>
+                    <div class="form-group">
+                        <label for="linkedin">LinkedIn URL</label>
+                        <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username">
+                    </div>
+                    <div class="form-group">
+                        <label for="portfolio">Portfolio URL</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://yourportfolio.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="profile_summary">Professional Summary</label>
+                        <textarea id="profile_summary" name="profile_summary" rows="4" placeholder="Write a brief summary about yourself..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="form-section">
+                <h2>Education</h2>
+                <div id="education-container">
+                    <div class="education-entry entry-group">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Institution *</label>
+                                <input type="text" name="institution[]" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Degree *</label>
+                                <input type="text" name="degree[]" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Field of Study</label>
+                                <input type="text" name="field[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" name="edu_start_date[]">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" name="edu_end_date[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Grade Type</label>
+                                <select name="grade_type[]" onchange="toggleGradeInput(this)">
+                                    <option value="cgpa">CGPA (out of 10)</option>
+                                    <option value="percentage">Percentage (%)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Grade Score</label>
+                                <input type="text" name="grade_score[]" placeholder="8.5 or 85%">
+                            </div>
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addEducation()">+ Add Education</button>
+            </section>
+
+            <!-- Skills - Updated with Technical and Non-Technical -->
+            <section class="form-section">
+                <h2>Skills</h2>
+                
+                <!-- Technical Skills -->
+                <div class="skills-group">
+                    <h3>💻 Technical Skills</h3>
+                    <div class="form-group">
+                        <label for="technical_skills">Enter your technical skills (comma separated)</label>
+                        <input type="text" id="technical_skills" name="technical_skills" placeholder="Python, JavaScript, React, Flask, SQL, Git">
+                        <small>Example: Python, JavaScript, React, Node.js, SQL, Docker</small>
+                    </div>
+                </div>
+
+                <!-- Non-Technical Skills -->
+                <div class="skills-group">
+                    <h3>🤝 Non-Technical Skills</h3>
+                    <div class="form-group">
+                        <label for="non_technical_skills">Enter your non-technical skills (comma separated)</label>
+                        <input type="text" id="non_technical_skills" name="non_technical_skills" placeholder="Communication, Leadership, Problem Solving, Teamwork">
+                        <small>Example: Communication, Leadership, Problem Solving, Time Management, Adaptability</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Certifications -->
+            <section class="form-section">
+                <h2>Certifications</h2>
+                <div id="certifications-container">
+                    <div class="certification-entry entry-group">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Certificate Name *</label>
+                                <input type="text" name="cert_name[]" placeholder="e.g., AWS Certified Developer" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Issuing Organization</label>
+                                <input type="text" name="cert_org[]" placeholder="e.g., Amazon Web Services">
+                            </div>
+                            <div class="form-group">
+                                <label>Date Earned</label>
+                                <input type="date" name="cert_date[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Expiration Date (if applicable)</label>
+                                <input type="date" name="cert_expiry[]">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Certificate URL (optional)</label>
+                                <input type="url" name="cert_url[]" placeholder="https://credential.net/verify/...">
+                            </div>
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addCertification()">+ Add Certification</button>
+            </section>
+
+            <!-- Work Experience -->
+            <section class="form-section">
+                <h2>Work Experience (Optional)</h2>
+                <div id="experience-container">
+                    <div class="experience-entry entry-group">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Company</label>
+                                <input type="text" name="company[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Position</label>
+                                <input type="text" name="position[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" name="exp_start_date[]">
+                            </div>
+                            <div class="form-group">
+                                <label>End Date</label>
+                                <input type="date" name="exp_end_date[]">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea name="exp_description[]" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                            </div>
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addExperience()">+ Add Experience</button>
+            </section>
+
+            <!-- Projects -->
+            <section class="form-section">
+                <h2>Projects</h2>
+                <div id="projects-container">
+                    <div class="project-entry entry-group">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Project Name</label>
+                                <input type="text" name="project_name[]">
+                            </div>
+                            <div class="form-group">
+                                <label>Technologies Used</label>
+                                <input type="text" name="project_technologies[]" placeholder="Python, Flask, HTML, CSS">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Description</label>
+                                <textarea name="project_description[]" rows="3" placeholder="Describe your project..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Project Link</label>
+                                <input type="url" name="project_link[]" placeholder="https://github.com/username/project">
+                            </div>
+                        </div>
+                        <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addProject()">+ Add Project</button>
+            </section>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Generate Resume</button>
+                <button type="reset" class="reset-btn">Reset Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Toggle grade input placeholder based on grade type
+        function toggleGradeInput(select) {
+            const gradeInput = select.closest('.form-group').nextElementSibling.querySelector('input');
+            if (select.value === 'cgpa') {
+                gradeInput.placeholder = 'e.g., 8.5 (out of 10)';
+            } else {
+                gradeInput.placeholder = 'e.g., 85%';
+            }
+        }
+
+        // Add Education Entry
+        function addEducation() {
+            const container = document.getElementById('education-container');
+            const entry = document.createElement('div');
+            entry.className = 'education-entry entry-group';
+            entry.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Institution *</label>
+                        <input type="text" name="institution[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Degree *</label>
+                        <input type="text" name="degree[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Field of Study</label>
+                        <input type="text" name="field[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="edu_start_date[]">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" name="edu_end_date[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Grade Type</label>
+                        <select name="grade_type[]" onchange="toggleGradeInput(this)">
+                            <option value="cgpa">CGPA (out of 10)</option>
+                            <option value="percentage">Percentage (%)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Grade Score</label>
+                        <input type="text" name="grade_score[]" placeholder="8.5 or 85%">
+                    </div>
+                </div>
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+            `;
+            container.appendChild(entry);
+        }
+
+        // Add Certification Entry
+        function addCertification() {
+            const container = document.getElementById('certifications-container');
+            const entry = document.createElement('div');
+            entry.className = 'certification-entry entry-group';
+            entry.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Certificate Name *</label>
+                        <input type="text" name="cert_name[]" placeholder="e.g., AWS Certified Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Issuing Organization</label>
+                        <input type="text" name="cert_org[]" placeholder="e.g., Amazon Web Services">
+                    </div>
+                    <div class="form-group">
+                        <label>Date Earned</label>
+                        <input type="date" name="cert_date[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Expiration Date (if applicable)</label>
+                        <input type="date" name="cert_expiry[]">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Certificate URL (optional)</label>
+                        <input type="url" name="cert_url[]" placeholder="https://credential.net/verify/...">
+                    </div>
+                </div>
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+            `;
+            container.appendChild(entry);
+        }
+
+        // Add Experience Entry
+        function addExperience() {
+            const container = document.getElementById('experience-container');
+            const entry = document.createElement('div');
+            entry.className = 'experience-entry entry-group';
+            entry.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" name="company[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Position</label>
+                        <input type="text" name="position[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" name="exp_start_date[]">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" name="exp_end_date[]">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="exp_description[]" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                    </div>
+                </div>
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+            `;
+            container.appendChild(entry);
+        }
+
+        // Add Project Entry
+        function addProject() {
+            const container = document.getElementById('projects-container');
+            const entry = document.createElement('div');
+            entry.className = 'project-entry entry-group';
+            entry.innerHTML = `
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Project Name</label>
+                        <input type="text" name="project_name[]">
+                    </div>
+                    <div class="form-group">
+                        <label>Technologies Used</label>
+                        <input type="text" name="project_technologies[]" placeholder="Python, Flask, HTML, CSS">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="project_description[]" rows="3" placeholder="Describe your project..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Link</label>
+                        <input type="url" name="project_link[]" placeholder="https://github.com/username/project">
+                    </div>
+                </div>
+                <button type="button" class="remove-btn" onclick="removeEntry(this)">Remove</button>
+            `;
+            container.appendChild(entry);
+        }
+
+        // Remove Entry
+        function removeEntry(button) {
+            const entry = button.parentElement;
+            const container = entry.parentElement;
+            if (container.children.length > 1) {
+                container.removeChild(entry);
+            } else {
+                alert('You must keep at least one entry!');
+            }
+        }
+    </script>
+</body>
+</html>
